@@ -1,0 +1,85 @@
+{
+ "langchain-core": "1.8.0",
+ "python": "3.13.5",
+ "note": "InMemoryRecordManager + InMemoryVectorStore + DeterministicFakeEmbedding",
+ "scenarios": {
+  "incremental": {
+   "cleanup": "incremental",
+   "first": {
+    "num_added": 2,
+    "num_updated": 0,
+    "num_skipped": 0,
+    "num_deleted": 0
+   },
+   "before": [
+    {
+     "label": "도서관 규정 2026 (5권·14일)",
+     "source": "rules_library.txt"
+    },
+    {
+     "label": "장학금 규정 2026",
+     "source": "rules_scholarship.txt"
+    }
+   ],
+   "input": [
+    {
+     "label": "개정 도서관 규정 2027 (7권·21일)",
+     "source": "rules_library.txt"
+    }
+   ],
+   "second": {
+    "num_added": 1,
+    "num_updated": 0,
+    "num_skipped": 0,
+    "num_deleted": 1
+   },
+   "after": [
+    {
+     "label": "개정 도서관 규정 2027 (7권·21일)",
+     "source": "rules_library.txt"
+    },
+    {
+     "label": "장학금 규정 2026",
+     "source": "rules_scholarship.txt"
+    }
+   ]
+  },
+  "full": {
+   "cleanup": "full",
+   "first": {
+    "num_added": 2,
+    "num_updated": 0,
+    "num_skipped": 0,
+    "num_deleted": 0
+   },
+   "before": [
+    {
+     "label": "도서관 규정 2026 (5권·14일)",
+     "source": "rules_library.txt"
+    },
+    {
+     "label": "장학금 규정 2026",
+     "source": "rules_scholarship.txt"
+    }
+   ],
+   "input": [
+    {
+     "label": "개정 도서관 규정 2027 (7권·21일)",
+     "source": "rules_library.txt"
+    }
+   ],
+   "second": {
+    "num_added": 1,
+    "num_updated": 0,
+    "num_skipped": 0,
+    "num_deleted": 2
+   },
+   "after": [
+    {
+     "label": "개정 도서관 규정 2027 (7권·21일)",
+     "source": "rules_library.txt"
+    }
+   ]
+  }
+ }
+}
