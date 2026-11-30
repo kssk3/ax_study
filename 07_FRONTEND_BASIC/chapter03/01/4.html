@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+
+<body>
+    <style>
+        li {
+            width: 0;
+        }
+
+        li:nth-of-type(1) {
+            background-color: red;
+            flex-grow: 1;
+        }
+
+        li:nth-of-type(2) {
+            background-color: blue;
+            flex-grow: 1;
+        }
+
+        li:nth-of-type(3) {
+            background-color: green;
+            flex-grow: 1;
+        }
+
+        .flex1 {
+            display: flex;
+        }
+    </style>
+
+    <h3>align-items: stretch</h3>
+    <ul class="flex1">
+        <li>메뉴1</li>
+        <li>메뉴2메뉴2메뉴2메뉴2메뉴2메뉴2메뉴2메뉴2</li>
+        <li>메뉴3</li>
+    </ul>
+</body>
+
+</html>

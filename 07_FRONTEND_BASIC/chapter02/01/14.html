@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        .box {
+            width: 150px;
+            height: 150px;
+            background-color: orangered;
+            margin: 100px;
+        }
+
+        .box:nth-of-type(2) {
+            background-color: blue;
+        }
+
+        .box:nth-of-type(3) {
+            background-color: green;
+        }
+
+        .box:nth-of-type(4) {
+            background-color: red;
+        }
+
+        /* div.box {
+            display: inline;
+        }
+
+        span.box {
+            display: block;
+        } */
+
+        /* 
+        div.box,
+        span.box {
+            display: inline-block;
+        } */
+
+        .box2 {
+            display: none;
+        }
+    </style>
+    <div class="box">A</div>
+    <div class="box box2">B</div>
+
+    <span class="box">C</span>
+    <span class="box">D</span>
+</body>
+
+</html>

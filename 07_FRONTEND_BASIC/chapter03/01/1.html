@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style.css">
+
+<body>
+    <style>
+        li:nth-of-type(1) {
+            background-color: red;
+        }
+
+        li:nth-of-type(2) {
+            background-color: blue;
+        }
+
+        li:nth-of-type(3) {
+            background-color: green;
+        }
+
+        .flex1 {
+            display: flex;
+        }
+
+        .flex2 {
+            display: flex;
+            flex-direction: row-reverse;
+        }
+
+        .flex3 {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flex4 {
+            display: flex;
+            flex-direction: column-reverse;
+        }
+    </style>
+
+    <h3>flex-direction: row</h3>
+    <ul class="flex1">
+        <li>메뉴1</li>
+        <li>메뉴2</li>
+        <li>메뉴3</li>
+    </ul>
+
+    <h3>flex-direction: row-reverse</h3>
+    <ul class="flex2">
+        <li>메뉴1</li>
+        <li>메뉴2</li>
+        <li>메뉴3</li>
+    </ul>
+
+    <h3>flex-direction: column</h3>
+    <ul class="flex3">
+        <li>메뉴1</li>
+        <li>메뉴2</li>
+        <li>메뉴3</li>
+    </ul>
+
+    <h3>flex-direction: column-reverse</h3>
+    <ul class="flex4">
+        <li>메뉴1</li>
+        <li>메뉴2</li>
+        <li>메뉴3</li>
+    </ul>
+</body>
+
+</html>

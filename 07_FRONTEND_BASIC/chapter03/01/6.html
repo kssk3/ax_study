@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        .box1 {
+            display: grid;
+            /* grid-template-columns: 150px 150px 300px; */
+            /* grid-template-columns: 150px 1fr 2fr; */
+            /* grid-template-columns: 1fr 1fr 1fr; */
+            grid-template-columns: repeat(3, 1fr);
+            width: 500px;
+            color: violet;
+            font-size: 20px;
+            gap: 20px;
+            /* row-gap: 20px;
+            column-gap: 20px; */
+        }
+
+        .card {
+            height: 100px;
+            background-color: rgb(114, 232, 232);
+        }
+    </style>
+
+    <div class="box1">
+        <div class="card">A</div>
+        <div class="card">B</div>
+        <div class="card">C</div>
+        <div class="card">D</div>
+        <div class="card">E</div>
+        <div class="card">F</div>
+    </div>
+</body>
+
+</html>
