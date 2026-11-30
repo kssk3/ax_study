@@ -1,0 +1,2 @@
+rows,train,validation,test,weight_standardized,bias,train_mse,validation_mse,test_mse
+10,6,2,2,243746.1363371024,481629.3333333332,13003599360.623556,44435757568.79888,4648744673.459822

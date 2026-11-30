@@ -1,0 +1,2 @@
+rows,train,test,expanded_features,best_ridge_alpha,best_ridge_test_mse,best_lasso_alpha,best_lasso_test_mse,lasso_nonzero_at_best
+649,519,130,9,76.63410868007446,9.143214073150748,0.024374441501222206,9.037664705883737,5
