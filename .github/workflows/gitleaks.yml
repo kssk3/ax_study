@@ -1,16 +1,45 @@
 name: Gitleaks
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Full SHA of the commit immediately before the range to scan
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      BASE: ${{ inputs.base || github.event.pull_request.base.sha || github.event.before }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          fetch-depth: 0
-          persist-credentials: false
+      - name: Fetch and check out the event commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          if [[ ! "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'Expected a full SHA for the event commit.' >&2
+            exit 1
+          fi
+          if [[ ( -n "$BASE" || "$GITHUB_EVENT_NAME" == workflow_dispatch ) && ! "$BASE" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'Expected a full SHA for the base commit.' >&2
+            exit 1
+          fi
+
+          git init --quiet
+          commits=("$GITHUB_SHA")
+          if [[ "$GITHUB_EVENT_NAME" == push && -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+            commits+=("$BASE")
+          fi
+          git -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' \
+            fetch --no-tags --no-recurse-submodules "https://github.com/$GITHUB_REPOSITORY.git" "${commits[@]}"
+          unset GH_TOKEN
+          git checkout --quiet --detach --no-recurse-submodules "$GITHUB_SHA"
       - name: Install verified Gitleaks 8.30.1
         working-directory: ${{ runner.temp }}
         run: |
@@ -19,9 +48,17 @@ jobs:
           tar -xzf gitleaks.tar.gz gitleaks
       - name: Scan incoming commits
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          if [[ ! "$HEAD" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'Expected a full SHA for the scan head.' >&2
+            exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] && ! git merge-base --is-ancestor "$BASE" "$HEAD"; then
+            echo 'The manual base must be an ancestor of the selected ref.' >&2
+            exit 1
+          fi
+
           range="$HEAD"
           if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
             range="$BASE..$HEAD"
