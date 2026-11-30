@@ -26,4 +26,4 @@ jobs:
           if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
             range="$BASE..$HEAD"
           fi
-          "$RUNNER_TEMP/gitleaks" git --redact --timeout 240 --log-opts="$range" .
+          "$RUNNER_TEMP/gitleaks" git --redact --timeout 240 --log-opts="--diff-merges=first-parent $range" .
