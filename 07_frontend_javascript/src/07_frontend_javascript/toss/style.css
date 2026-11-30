@@ -1,0 +1,61 @@
+/* =====================================================
+   Tailwind 클래스로 쓰기엔 길고 복잡한 것만 여기에
+   ===================================================== */
+
+/* 1) 토스식 "꾹 누르는" 느낌: 누르는 동안 살짝 작아짐 */
+.toss-press {
+    transition:
+        transform 0.1s ease,
+        background-color 0.2s ease;
+}
+.toss-press:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+/* 2) 동그란 체크박스 (브라우저 기본 네모 모양을 지우고 새로 그림) */
+.todo-check {
+    appearance: none; /* 기본 모양 제거 */
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #d1d6db; /* grey-300 */
+    border-radius: 50%;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+.todo-check:checked {
+    border-color: #3182f6; /* blue-500 */
+    background-color: #3182f6;
+    /* 흰색 체크 표시를 SVG 그림으로 넣기 */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");
+    background-size: 16px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.todo-check:focus-visible {
+    outline: 2px solid #3182f6;
+    outline-offset: 2px;
+}
+
+/* 3) 긴 할 일 줄바꿈: 한국어는 단어 단위로, 띄어쓰기 없는 긴 영어/URL은 어디서든 */
+.todo-text {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* 4) 방금 추가한 할 일만 아래에서 살짝 올라오는 효과 (is-new는 JS가 붙임) */
+.todo-item.is-new {
+    animation: slide-up 0.25s ease-out;
+}
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

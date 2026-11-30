@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04.html</title>
+</head>
+
+<body>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const link = document.querySelector("a");
+
+            link.addEventListener("click", (e) => {
+                e.preventDefault(); // 기본 동작 차단
+                console.log("링크 클릭");
+                console.log(this); // this는 이벤트를 발생시킨 요소를 가리킴
+                console.log(e.target); // 이벤트를 발생시킨 요소를 가리킴
+                console.log(e.currentTarget); // 이벤트를 등록한 요소를 가리킴
+            });
+        })
+    </script>
+    <a href="https://naver.com">네이버로 이동</a>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            const buttonEl = document.getElementById("checkButton");
+            buttonEl.addEventListener("click", function () {
+                let language = navigator.language;
+                let width = screen.availWidth;
+                let height = screen.availHeight;
+
+                window.alert(`language: ${language}, width: ${width}, height: ${height}`);
+            });
+        });
+    </script>
+
+    <style>
+        button {
+            background-color: saddlebrown;
+            color: wheat;
+            font-size: 35px;
+            width: 200px;
+            height: 200px;
+        }
+    </style>
+    <button id="checkButton">버튼</button>
+</body>
+
+</html>

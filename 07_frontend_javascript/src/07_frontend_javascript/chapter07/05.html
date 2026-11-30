@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05.html</title>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const div = document.querySelector("div");
+
+            div.addEventListener("click", (e) => {
+                console.log("div 클릭");
+                console.log("this:", this); // this는 이벤트를 발생시킨 요소를 가리킴
+                console.log("e.target:", e.target); // 이벤트를 발생시킨 요소를 가리킴
+                console.log("currentTarget:", e.currentTarget); // 이벤트를 등록한 요소를 가리킴
+            });
+        })
+    </script>
+</head>
+
+<body>
+    <div>
+        <span>클릭</span>
+    </div>
+</body>
+
+</html>

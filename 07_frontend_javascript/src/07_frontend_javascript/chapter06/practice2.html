@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        button {
+            background-color: slategrey;
+            color: whitesmoke;
+            font-size: 35px;
+            width: 200px;
+            height: 200px;
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            // document.getElementById("replaceButton").onclick() = function () {
+            //     let url = "https://www.google.com";
+
+            //     location.replace(url); // url 이동하며 history 기록 없이 이동
+            // };
+
+            const buttonEl = document.getElementById("replaceButton");
+            buttonEl.addEventListener("click", function () {
+                let url = "https://www.google.com";
+
+                // assign() 메서드로 실행할 경우 url로 이동하며 전 페이지 기록을 history에 저장한 채 사용자가 \
+                // history를 확인할 수 있다(전 페이지)
+                location.replace(url); // url 이동하며 history 기록 없이 이동
+            });
+        });
+    </script>
+    <button class="button" id="replaceButton">뒤로가기</button>
+</body>
+
+</html>

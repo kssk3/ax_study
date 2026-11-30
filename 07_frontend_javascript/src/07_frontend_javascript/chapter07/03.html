@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        .box {
+            padding: 150px;
+            background-color: gray;
+
+        }
+
+        .box2 {
+            background-color: orange;
+        }
+
+        .box3 {
+            background-color: black;
+        }
+    </style>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const box1 = document.querySelector(".box1");
+            const box2 = document.querySelector(".box2");
+            const box3 = document.querySelector(".box3");
+
+            box1.addEventListener("click", (e) => {
+                console.log("box1 clicked");
+            });
+
+            box2.addEventListener("click", (e) => {
+                console.log("box2 clicked");
+            }, false);
+
+            box3.addEventListener("click", (e) => {
+                console.log("box3 clicked");
+                console.log(e);
+                // e.stopPropagation(); // 이벤트 전파 차단
+                e.stopImmediatePropagation(); // 이벤트 전파 차단
+            });
+
+            box1.addEventListener("click", (e) => {
+                console.log("box1 clicked2");
+            });
+
+            box2.addEventListener("click", (e) => {
+                console.log("box2 clicked2");
+            }, false);
+
+            box3.addEventListener("click", (e) => {
+                console.log("box3 clicked2");
+                console.log(e);
+            });
+        })
+    </script>
+    <div class="box box1">
+        <div class="box box2">
+            <div class="box box3"></div>
+        </div>
+    </div>
+</body>
+
+</html>

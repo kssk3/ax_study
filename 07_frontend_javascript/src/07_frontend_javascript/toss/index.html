@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>오늘 할 일</title>
+
+    <!-- 1) 한글 폰트 (토스 느낌에 가까운 Pretendard) -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <!-- 2) Tailwind (설치 없이 쓰는 CDN 버전) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- 3) Tailwind 설정: 토스 색상표를 클래스 이름으로 등록 -->
+    <style type="text/tailwindcss">
+        @theme {
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+
+      --color-grey-50:  #f9fafb;
+      --color-grey-100: #f2f4f6;
+      --color-grey-200: #e5e8eb;
+      --color-grey-300: #d1d6db;
+      --color-grey-400: #b0b8c1;
+      --color-grey-500: #8b95a1;
+      --color-grey-600: #6b7684;
+      --color-grey-700: #4e5968;
+      --color-grey-800: #333d4b;
+      --color-grey-900: #191f28;
+      --color-blue-500: #3182f6;
+      --color-blue-600: #2272eb;
+      --color-red-500:  #f04452;
+    }
+  </style>
+
+    <!-- 4) Tailwind로 표현하기 번거로운 것만 모아둔 일반 CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- 5) 기능 (defer: HTML을 다 읽은 뒤 실행) -->
+    <script src="main.js" defer></script>
+</head>
+
+<body class="min-h-dvh bg-grey-100 px-5 py-50 font-sans text-grey-900">
+
+    <main class="mx-auto flex max-w-md flex-col gap-4">
+
+        <!-- ===== 카드 1: 제목 + 진행률 ===== -->
+        <section class="rounded-3xl bg-white p-6">
+            <p id="todayText" class="text-[15px] font-medium text-grey-500"></p>
+            <h1 class="mt-1 text-[26px] font-bold">오늘 할 일</h1>
+
+            <div class="mt-5 flex items-center justify-between text-[15px]">
+                <span class="text-grey-600">진행률</span>
+                <span id="progressText" class="font-semibold text-blue-500"></span>
+            </div>
+            <!-- 회색 막대 위에 파란 막대. 파란 막대 폭을 JS가 바꿈 -->
+            <div class="mt-2 h-2 overflow-hidden rounded-full bg-grey-100">
+                <div id="progressBar" class="h-full w-0 rounded-full bg-blue-500 transition-all duration-500"></div>
+            </div>
+        </section>
+
+        <!-- ===== 카드 2: 입력 + 목록 ===== -->
+        <section class="rounded-3xl bg-white p-6">
+
+            <!-- form으로 감싸면 Enter 키로도 추가됨 -->
+            <form id="todoForm" class="flex gap-2">
+                <label for="todoInput" class="sr-only">할 일 입력</label>
+                <input id="todoInput" type="text" maxlength="50" autocomplete="off" placeholder="할 일을 입력해 주세요" class="h-14 min-w-0 flex-1 rounded-2xl bg-grey-50 px-4 text-[17px] outline-none
+                 placeholder:text-grey-400 focus:ring-2 focus:ring-blue-500" />
+                <button id="addButton" type="submit" class="toss-press h-14 shrink-0 rounded-2xl bg-blue-500 px-5 text-[17px] font-semibold text-white
+                 hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-blue-500">
+                    추가
+                </button>
+            </form>
+
+            <!-- 할 일이 들어갈 자리 (처음엔 비어 있음) -->
+            <ul id="todoList" class="mt-4 flex flex-col"></ul>
+
+            <!-- 할 일이 하나도 없을 때 보이는 안내 -->
+            <p id="emptyMessage" class="py-10 text-center text-[15px] text-grey-400">
+                아직 할 일이 없어요.<br />위에서 첫 할 일을 추가해 보세요.
+            </p>
+
+            <!-- 완료한 일이 있을 때만 보이는 버튼 -->
+            <button id="clearButton" type="button"
+                class="toss-press mt-2 w-full rounded-2xl py-3 text-[15px] font-medium text-grey-500 hover:bg-grey-50">
+                완료한 일 지우기
+            </button>
+        </section>
+    </main>
+
+    <!-- ===== 할 일 1개의 설계도 (화면에 안 보임, JS가 복사해서 사용) ===== -->
+    <template id="todoTemplate">
+        <li class="todo-item flex items-center gap-3 border-b border-grey-100 py-3 last:border-b-0">
+            <label class="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
+                <input type="checkbox" class="todo-check peer" />
+                <span class="todo-text min-w-0 flex-1 text-[17px] text-grey-800
+                     peer-checked:text-grey-400 peer-checked:line-through"></span>
+            </label>
+            <button type="button" class="todo-delete toss-press flex size-9 shrink-0 items-center justify-center rounded-xl
+               text-grey-400 hover:bg-grey-50 hover:text-red-500" aria-label="삭제">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+        </li>
+    </template>
+</body>
+
+</html>
