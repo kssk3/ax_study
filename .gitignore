@@ -2,3 +2,42 @@
 node_modules/
 # nested repo (own GitHub remote)
 project/rag-project/rag-enterprise-api/
+
+# Local credentials and machine-generated files
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.uv-cache/
+.DS_Store
+.git-backup/
+postgres_data/
+
+# Independent repositories publish to their own remotes.
+/06_DATABASE_AI/database_ai/
+/AWS_DevOps/
+/project/frontend-typescript-project/
+/project/javascript-clone-project/
+/project/javascript-todo-project/
+/project/nextjs_assignment-main/
+/project/python_final_project/
+/project/supabase-project/
+/team-project/B-backend-Fastapi/
+/team-project/best-driver-rag-project/
+/team-project/docs/project_front_mercury/
+/team-project/frontend_project_ax1_f_team/shopping-mall/
+
+# Private working data, recordings and database exports.
+/project/postgres/data/customers.csv
+/project/postgres/data/staffs.csv
+/project/postgres/data/stores.csv
+/12_rag/**/meet-captions-*.txt
+/12_rag/**/qjv-bdss-rki_*.txt
+/11_backend_API/chapter04-2/storage/
