@@ -1,0 +1,56 @@
+{
+  "type": "stepper",
+  "lang": "python",
+  "title": "잡힌 예외 판별: 같은 프레임에서 다음 줄이 실행되면 처리된 것",
+  "code": "def safe_div(a, b):\n    try:\n        q = a / b\n    except ZeroDivisionError:\n        q = 0\n    return q",
+  "steps": [
+    {
+      "line": 2,
+      "vars": {
+        "a": "1",
+        "b": "0"
+      },
+      "note": "try 진입"
+    },
+    {
+      "line": 3,
+      "vars": {
+        "a": "1",
+        "b": "0"
+      },
+      "note": "raise ZeroDivisionError → exception 이벤트 (raised에 표시)"
+    },
+    {
+      "line": 4,
+      "vars": {
+        "a": "1",
+        "b": "0"
+      },
+      "note": "같은 프레임에 다음 line 이벤트 → 처리된 예외로 판단"
+    },
+    {
+      "line": 5,
+      "vars": {
+        "a": "1",
+        "b": "0",
+        "q": "0"
+      },
+      "note": "except 블록 실행: q = 0"
+    },
+    {
+      "line": 6,
+      "vars": {
+        "a": "1",
+        "b": "0",
+        "q": "0"
+      },
+      "note": "raised 표시가 지워졌으니 return 0을 정상 기록"
+    }
+  ],
+  "vars_order": [
+    "a",
+    "b",
+    "q"
+  ],
+  "step_time": 1.8
+}

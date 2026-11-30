@@ -1,0 +1,17 @@
+{
+  "type": "magic_move",
+  "lang": "python",
+  "title": "재귀 버그 수정: 공유 슬롯 1개 → 프레임별 dict",
+  "hold": 2.6,
+  "move": 1.0,
+  "states": [
+    {
+      "label": "before: 모든 재귀 호출이 한 칸을 공유",
+      "code": "pending = [None]\n\ndef tracer(frame, event, arg):\n    if pending[0] is not None:\n        steps.append(pending[0])\n    if event == \"line\":\n        pending[0] = frame.f_lineno\n"
+    },
+    {
+      "label": "after: 호출(frame)마다 따로 보관",
+      "code": "pending = {}\n\ndef tracer(frame, event, arg):\n    fid = id(frame)\n    if fid in pending:\n        steps.append(pending.pop(fid))\n    if event == \"line\":\n        pending[fid] = frame.f_lineno\n"
+    }
+  ]
+}

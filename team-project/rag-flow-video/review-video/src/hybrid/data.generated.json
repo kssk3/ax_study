@@ -1,0 +1,826 @@
+{
+ "question": {
+  "text": "음식물이 묻은 종이팩은 어떻게 버리나요?",
+  "district": "서대문구",
+  "bm25Tokens": [
+   "음식물이",
+   "묻은",
+   "종이팩은",
+   "어떻게",
+   "버리나요"
+  ],
+  "grams": [
+   "묻은",
+   "물이",
+   "식물이",
+   "이팩은",
+   "팩은",
+   "식물",
+   "음식",
+   "음식물",
+   "이팩",
+   "종이",
+   "종이팩"
+  ]
+ },
+ "chunks": [
+  {
+   "id": "c1",
+   "district": null,
+   "text": "종이팩은 내용물을 비우고 헹군 뒤 펼쳐서 배출한다",
+   "inPool": true
+  },
+  {
+   "id": "c2",
+   "district": "서대문구",
+   "text": "음식물 쓰레기는 물기를 제거해 전용 용기에 배출한다",
+   "inPool": true
+  },
+  {
+   "id": "c3",
+   "district": "서대문구",
+   "text": "종이팩에 음식물이 묻어 있으면 물로 헹군 뒤 배출한다",
+   "inPool": true
+  },
+  {
+   "id": "c4",
+   "district": null,
+   "text": "종이팩은 우유팩과 주스팩처럼 안쪽이 얇게 코팅된 종이 용기를 말한다",
+   "inPool": true
+  },
+  {
+   "id": "c5",
+   "district": "서대문구",
+   "text": "음식물이 묻은 비닐은 씻어서 배출한다",
+   "inPool": true
+  },
+  {
+   "id": "c6",
+   "district": null,
+   "text": "캔은 묻은 이물질을 헹구고 압착해 배출한다",
+   "inPool": true
+  },
+  {
+   "id": "c7",
+   "district": "송파구",
+   "text": "종이팩은 일반 종이류와 섞지 않고 따로 배출한다",
+   "inPool": false
+  },
+  {
+   "id": "c8",
+   "district": "송파구",
+   "text": "음식물이 묻은 용기는 헹군 뒤 배출한다",
+   "inPool": false
+  }
+ ],
+ "poolIds": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6"
+ ],
+ "depth": 5,
+ "bm25": {
+  "params": {
+   "k1": 1.5,
+   "b": 0.75,
+   "epsilon": 0.25,
+   "avgdl": 7.0
+  },
+  "byId": {
+   "c1": {
+    "score": 0.5878,
+    "terms": [
+     {
+      "term": "음식물이",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "묻은",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "종이팩은",
+      "tf": 1,
+      "idf": 0.5878,
+      "score": 0.5878
+     },
+     {
+      "term": "어떻게",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     },
+     {
+      "term": "버리나요",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     }
+    ],
+    "tokens": [
+     "종이팩은",
+     "내용물을",
+     "비우고",
+     "헹군",
+     "뒤",
+     "펼쳐서",
+     "배출한다"
+    ]
+   },
+   "c2": {
+    "score": 0.0,
+    "terms": [
+     {
+      "term": "음식물이",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "묻은",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "종이팩은",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "어떻게",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     },
+     {
+      "term": "버리나요",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     }
+    ],
+    "tokens": [
+     "음식물",
+     "쓰레기는",
+     "물기를",
+     "제거해",
+     "전용",
+     "용기에",
+     "배출한다"
+    ]
+   },
+   "c3": {
+    "score": 0.5523,
+    "terms": [
+     {
+      "term": "음식물이",
+      "tf": 1,
+      "idf": 0.5878,
+      "score": 0.5523
+     },
+     {
+      "term": "묻은",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "종이팩은",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "어떻게",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     },
+     {
+      "term": "버리나요",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     }
+    ],
+    "tokens": [
+     "종이팩에",
+     "음식물이",
+     "묻어",
+     "있으면",
+     "물로",
+     "헹군",
+     "뒤",
+     "배출한다"
+    ]
+   },
+   "c4": {
+    "score": 0.5208,
+    "terms": [
+     {
+      "term": "음식물이",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "묻은",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "종이팩은",
+      "tf": 1,
+      "idf": 0.5878,
+      "score": 0.5208
+     },
+     {
+      "term": "어떻게",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     },
+     {
+      "term": "버리나요",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     }
+    ],
+    "tokens": [
+     "종이팩은",
+     "우유팩과",
+     "주스팩처럼",
+     "안쪽이",
+     "얇게",
+     "코팅된",
+     "종이",
+     "용기를",
+     "말한다"
+    ]
+   },
+   "c5": {
+    "score": 1.349,
+    "terms": [
+     {
+      "term": "음식물이",
+      "tf": 1,
+      "idf": 0.5878,
+      "score": 0.6745
+     },
+     {
+      "term": "묻은",
+      "tf": 1,
+      "idf": 0.5878,
+      "score": 0.6745
+     },
+     {
+      "term": "종이팩은",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "어떻게",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     },
+     {
+      "term": "버리나요",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     }
+    ],
+    "tokens": [
+     "음식물이",
+     "묻은",
+     "비닐은",
+     "씻어서",
+     "배출한다"
+    ]
+   },
+   "c6": {
+    "score": 0.6282,
+    "terms": [
+     {
+      "term": "음식물이",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "묻은",
+      "tf": 1,
+      "idf": 0.5878,
+      "score": 0.6282
+     },
+     {
+      "term": "종이팩은",
+      "tf": 0,
+      "idf": 0.5878,
+      "score": 0.0
+     },
+     {
+      "term": "어떻게",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     },
+     {
+      "term": "버리나요",
+      "tf": 0,
+      "idf": 0,
+      "score": 0.0
+     }
+    ],
+    "tokens": [
+     "캔은",
+     "묻은",
+     "이물질을",
+     "헹구고",
+     "압착해",
+     "배출한다"
+    ]
+   }
+  },
+  "order": [
+   "c5",
+   "c6",
+   "c1",
+   "c3",
+   "c4",
+   "c2"
+  ]
+ },
+ "vector": {
+  "byId": {
+   "c1": {
+    "cosine": 0.2572,
+    "shared": [
+     {
+      "gram": "팩은",
+      "part": 0.0597
+     },
+     {
+      "gram": "이팩은",
+      "part": 0.0597
+     },
+     {
+      "gram": "종이",
+      "part": 0.0459
+     },
+     {
+      "gram": "이팩",
+      "part": 0.0459
+     },
+     {
+      "gram": "종이팩",
+      "part": 0.0459
+     }
+    ],
+    "grams": 23
+   },
+   "c2": {
+    "cosine": 0.1341,
+    "shared": [
+     {
+      "gram": "음식",
+      "part": 0.0447
+     },
+     {
+      "gram": "식물",
+      "part": 0.0447
+     },
+     {
+      "gram": "음식물",
+      "part": 0.0447
+     }
+    ],
+    "grams": 23
+   },
+   "c3": {
+    "cosine": 0.4369,
+    "shared": [
+     {
+      "gram": "물이",
+      "part": 0.0661
+     },
+     {
+      "gram": "식물이",
+      "part": 0.0661
+     },
+     {
+      "gram": "음식",
+      "part": 0.0508
+     },
+     {
+      "gram": "식물",
+      "part": 0.0508
+     },
+     {
+      "gram": "음식물",
+      "part": 0.0508
+     },
+     {
+      "gram": "종이",
+      "part": 0.0508
+     },
+     {
+      "gram": "이팩",
+      "part": 0.0508
+     },
+     {
+      "gram": "종이팩",
+      "part": 0.0508
+     }
+    ],
+    "grams": 22
+   },
+   "c4": {
+    "cosine": 0.2285,
+    "shared": [
+     {
+      "gram": "종이",
+      "part": 0.0692
+     },
+     {
+      "gram": "팩은",
+      "part": 0.045
+     },
+     {
+      "gram": "이팩은",
+      "part": 0.045
+     },
+     {
+      "gram": "이팩",
+      "part": 0.0346
+     },
+     {
+      "gram": "종이팩",
+      "part": 0.0346
+     }
+    ],
+    "grams": 30
+   },
+   "c5": {
+    "cosine": 0.3968,
+    "shared": [
+     {
+      "gram": "물이",
+      "part": 0.0748
+     },
+     {
+      "gram": "식물이",
+      "part": 0.0748
+     },
+     {
+      "gram": "묻은",
+      "part": 0.0748
+     },
+     {
+      "gram": "음식",
+      "part": 0.0575
+     },
+     {
+      "gram": "식물",
+      "part": 0.0575
+     },
+     {
+      "gram": "음식물",
+      "part": 0.0575
+     }
+    ],
+    "grams": 17
+   },
+   "c6": {
+    "cosine": 0.0635,
+    "shared": [
+     {
+      "gram": "묻은",
+      "part": 0.0635
+     }
+    ],
+    "grams": 18
+   }
+  },
+  "order": [
+   "c3",
+   "c5",
+   "c1",
+   "c4",
+   "c2",
+   "c6"
+  ],
+  "vocab": 100
+ },
+ "rrf": {
+  "weights": {
+   "bm25": 0.5,
+   "vector": 0.5
+  },
+  "c": 60,
+  "byId": {
+   "c3": {
+    "bm25Rank": 4,
+    "vecRank": 1,
+    "bm25Part": 0.0078125,
+    "vecPart": 0.0081967213,
+    "score": 0.0160092213
+   },
+   "c5": {
+    "bm25Rank": 1,
+    "vecRank": 2,
+    "bm25Part": 0.0081967213,
+    "vecPart": 0.0080645161,
+    "score": 0.0162612374
+   },
+   "c1": {
+    "bm25Rank": 3,
+    "vecRank": 3,
+    "bm25Part": 0.0079365079,
+    "vecPart": 0.0079365079,
+    "score": 0.0158730159
+   },
+   "c4": {
+    "bm25Rank": 5,
+    "vecRank": 4,
+    "bm25Part": 0.0076923077,
+    "vecPart": 0.0078125,
+    "score": 0.0155048077
+   },
+   "c2": {
+    "bm25Rank": null,
+    "vecRank": 5,
+    "bm25Part": 0.0,
+    "vecPart": 0.0076923077,
+    "score": 0.0076923077
+   },
+   "c6": {
+    "bm25Rank": 2,
+    "vecRank": null,
+    "bm25Part": 0.0080645161,
+    "vecPart": 0.0,
+    "score": 0.0080645161
+   }
+  },
+  "order": [
+   "c5",
+   "c3",
+   "c1",
+   "c4",
+   "c6",
+   "c2"
+  ],
+  "fused": [
+   "c5",
+   "c3",
+   "c1",
+   "c4",
+   "c6"
+  ]
+ },
+ "rerank": {
+  "byId": {
+   "c5": {
+    "checks": [
+     {
+      "key": "topic",
+      "label": "종이팩",
+      "weight": 0.35,
+      "ok": false,
+      "matched": null
+     },
+     {
+      "key": "food",
+      "label": "음식물",
+      "weight": 0.15,
+      "ok": true,
+      "matched": "음식물"
+     },
+     {
+      "key": "stain",
+      "label": "묻-",
+      "weight": 0.15,
+      "ok": true,
+      "matched": "묻"
+     },
+     {
+      "key": "intent",
+      "label": "버리다≈배출",
+      "weight": 0.1,
+      "ok": true,
+      "matched": "배출"
+     },
+     {
+      "key": "relation",
+      "label": "조건→종이팩",
+      "weight": 0.25,
+      "ok": false,
+      "matched": null
+     }
+    ],
+    "score": 0.4
+   },
+   "c3": {
+    "checks": [
+     {
+      "key": "topic",
+      "label": "종이팩",
+      "weight": 0.35,
+      "ok": true,
+      "matched": "종이팩"
+     },
+     {
+      "key": "food",
+      "label": "음식물",
+      "weight": 0.15,
+      "ok": true,
+      "matched": "음식물"
+     },
+     {
+      "key": "stain",
+      "label": "묻-",
+      "weight": 0.15,
+      "ok": true,
+      "matched": "묻"
+     },
+     {
+      "key": "intent",
+      "label": "버리다≈배출",
+      "weight": 0.1,
+      "ok": true,
+      "matched": "배출"
+     },
+     {
+      "key": "relation",
+      "label": "조건→종이팩",
+      "weight": 0.25,
+      "ok": true,
+      "matched": null
+     }
+    ],
+    "score": 1.0
+   },
+   "c1": {
+    "checks": [
+     {
+      "key": "topic",
+      "label": "종이팩",
+      "weight": 0.35,
+      "ok": true,
+      "matched": "종이팩"
+     },
+     {
+      "key": "food",
+      "label": "음식물",
+      "weight": 0.15,
+      "ok": false,
+      "matched": null
+     },
+     {
+      "key": "stain",
+      "label": "묻-",
+      "weight": 0.15,
+      "ok": false,
+      "matched": null
+     },
+     {
+      "key": "intent",
+      "label": "버리다≈배출",
+      "weight": 0.1,
+      "ok": true,
+      "matched": "배출"
+     },
+     {
+      "key": "relation",
+      "label": "조건→종이팩",
+      "weight": 0.25,
+      "ok": false,
+      "matched": null
+     }
+    ],
+    "score": 0.45
+   },
+   "c4": {
+    "checks": [
+     {
+      "key": "topic",
+      "label": "종이팩",
+      "weight": 0.35,
+      "ok": true,
+      "matched": "종이팩"
+     },
+     {
+      "key": "food",
+      "label": "음식물",
+      "weight": 0.15,
+      "ok": false,
+      "matched": null
+     },
+     {
+      "key": "stain",
+      "label": "묻-",
+      "weight": 0.15,
+      "ok": false,
+      "matched": null
+     },
+     {
+      "key": "intent",
+      "label": "버리다≈배출",
+      "weight": 0.1,
+      "ok": false,
+      "matched": null
+     },
+     {
+      "key": "relation",
+      "label": "조건→종이팩",
+      "weight": 0.25,
+      "ok": false,
+      "matched": null
+     }
+    ],
+    "score": 0.35
+   },
+   "c6": {
+    "checks": [
+     {
+      "key": "topic",
+      "label": "종이팩",
+      "weight": 0.35,
+      "ok": false,
+      "matched": null
+     },
+     {
+      "key": "food",
+      "label": "음식물",
+      "weight": 0.15,
+      "ok": false,
+      "matched": null
+     },
+     {
+      "key": "stain",
+      "label": "묻-",
+      "weight": 0.15,
+      "ok": true,
+      "matched": "묻"
+     },
+     {
+      "key": "intent",
+      "label": "버리다≈배출",
+      "weight": 0.1,
+      "ok": true,
+      "matched": "배출"
+     },
+     {
+      "key": "relation",
+      "label": "조건→종이팩",
+      "weight": 0.25,
+      "ok": false,
+      "matched": null
+     }
+    ],
+    "score": 0.25
+   }
+  },
+  "order": [
+   "c3",
+   "c1",
+   "c5",
+   "c4",
+   "c6"
+  ],
+  "topK": 2,
+  "relationSpan": 12
+ },
+ "prompt": {
+  "lines": [
+   "다음 근거만 사용해 답하세요.",
+   "[근거 1] 종이팩에 음식물이 묻어 있으면 물로 헹군 뒤 배출한다",
+   "[근거 2] 종이팩은 내용물을 비우고 헹군 뒤 펼쳐서 배출한다",
+   "질문: 음식물이 묻은 종이팩은 어떻게 버리나요?"
+  ],
+  "tokenCount": 125,
+  "cumTokens": [
+   13,
+   53,
+   93,
+   125
+  ]
+ },
+ "crossCheck": "ok: project prepare_adapters (LangChain) gives the same vector and ensemble top-5",
+ "versions": {
+  "tiktoken": "0.14.0"
+ }
+}

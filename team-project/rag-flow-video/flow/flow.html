@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>질문 처리 흐름</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+KR:wght@600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f5; --ink: #1f1e1b; --muted: #77746b; --line: #dedbd0; --dim: #ecebe5;
+    --other: #e2dfd6; --accent: #b4532a; --accent-soft: #f6e1d6;
+    --q: #2f2e2a; --rw: #b8862c; --region: #7a6fd0; --sim: #4c6fe0; --gen: #2a9580; --judge: #8a8574; --rec: #b4532a;
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden; }
+  svg { width: 100%; height: 100%; display: block; }
+  .serif { font-family: "Source Serif 4", "Noto Serif KR", Georgia, serif; }
+  .mono { font-family: "JetBrains Mono", "Noto Sans KR", ui-monospace, monospace; }
+  .sans { font-family: "Noto Sans KR", system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 960 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="t">
+  <title id="t">질문 처리 흐름: 실제 실행 기록을 재생</title>
+</svg>
+<script>
+// 실제 실행 기록(RunRecord) 하나를 받아, 그 실행이 지나간 경로만 그린다.
+// ① 다듬기 없음 + answered  ② 사전 규칙으로 검색어가 바뀜  ③ 답변 모델의 근거 부족 판정
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("svg");
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const params = new URLSearchParams(location.search);
+const API = location.origin;
+function el(tag, attrs, parent = svg, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+const prog = (t, a, b) => ease(clamp((t - a) / (b - a)));
+const lerp = (a, b, p) => a + (b - a) * p;
+const short = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+const GROUP_COLORS = ["#cfc6f2", "#a9dccd", "#f3d4a6", "#bcd3f2", "#f2c4c4", "#d9e6b8", "#e3dccb"];
+
+// ---- 공통 틀: 제목, STEP, 카운터, 질문 칩, 로그, 진행 막대 ---------------------------
+const title = el("text", { x: 40, y: 58, class: "serif", "font-size": 25, "font-weight": 600, fill: css("--ink") }, svg, "");
+const eyebrow = el("text", { x: 40, y: 86, class: "mono", "font-size": 13, "letter-spacing": 1.5, fill: css("--muted") }, svg, "");
+const counter = el("text", { x: 920, y: 62, class: "serif", "font-size": 46, "font-weight": 600, "text-anchor": "end", fill: css("--accent") }, svg, "");
+const counterLabel = el("text", { x: 920, y: 86, class: "mono", "font-size": 12, "text-anchor": "end", fill: css("--muted") }, svg, "후보 청크 수");
+const qG = el("g", {});
+el("rect", { x: 40, y: 110, width: 880, height: 46, rx: 23, fill: "#fff", stroke: css("--line") }, qG);
+el("text", { x: 64, y: 139, class: "mono", "font-size": 12, fill: css("--muted") }, qG, "원질문");
+const qText = el("text", { x: 122, y: 140, class: "sans", "font-size": 18, fill: css("--ink") }, qG, "");
+const qMeta = el("text", { x: 900, y: 139, class: "mono", "font-size": 12, "text-anchor": "end", fill: css("--muted") }, qG, "");
+const logText = el("text", { x: 40, y: 958, class: "mono", "font-size": 13, fill: css("--ink") }, svg, "");
+const BAR = { x: 40, y: 974, w: 880 };
+el("rect", { x: BAR.x, y: BAR.y, width: BAR.w, height: 8, rx: 4, fill: css("--dim") });
+const barG = el("g", {});
+
+let corpus = null, data = null, PHASES = [], LOOP = 1, built = null;
+let mode = "wait", t0 = 0, done = false;
+
+// ---- 대기 화면: 실행 기록이 아직 없을 때 ---------------------------------------------
+let waitDots = [];
+function buildCorpusDots(district) {
+  const info = corpus.districts[district];
+  const g = el("g", {});
+  const dots = {};
+  // 선택한 구의 청크: 문서 묶음별 색, 24열 격자
+  let i = 0;
+  const legend = [];
+  info.groups.forEach((grp, gi) => {
+    const color = GROUP_COLORS[gi % GROUP_COLORS.length];
+    legend.push({ name: grp.name, n: grp.ids.length, color });
+    grp.ids.forEach(id => {
+      const cx = 52 + (i % 24) * 16, cy = 334 + Math.floor(i / 24) * 16;
+      const c = el("circle", { cx, cy, r: 5.6, fill: color }, g);
+      dots[id] = { c, cx, cy, color, i };
+      i++;
+    });
+  });
+  // 다른 지역 청크(검색 대상 밖)
+  const otherN = corpus.total - info.count;
+  const others = [];
+  for (let k = 0; k < otherN; k++) {
+    const cx = 516 + (k % 25) * 16, cy = 334 + Math.floor(k / 25) * 16;
+    others.push(el("circle", { cx, cy, r: 5.6, fill: css("--other") }, g));
+  }
+  const lblIn = el("text", { x: 46, y: 318, class: "mono", "font-size": 13, fill: css("--ink") }, g, `${district} 청크 ${info.count}`);
+  const lblOut = el("text", { x: 510, y: 318, class: "mono", "font-size": 13, fill: css("--muted") }, g, `다른 지역 청크 ${otherN}`);
+  const scope = el("rect", { x: 40, y: 324, width: 392, height: Math.ceil(info.count / 24) * 16 + 4, rx: 10, fill: "none",
+    stroke: css("--region"), "stroke-width": 2, "stroke-dasharray": "6 5", opacity: 0 }, g);
+  // 범례: 문서 묶음별 청크 수(실제 색인 값)
+  const legG = el("g", {}, g);
+  let lx = 40;
+  legend.forEach(l => {
+    el("circle", { cx: lx + 6, cy: 534, r: 5.6, fill: l.color }, legG);
+    const tx = el("text", { x: lx + 16, y: 538, class: "mono", "font-size": 11.5, fill: css("--muted") }, legG, `${l.name} ${l.n}`);
+    lx += 22 + tx.getComputedTextLength() + 10;
+  });
+  return { g, dots, others, scope, lblIn, lblOut, info, otherN };
+}
+
+// ---- 실행 기록으로 장면 만들기 ------------------------------------------------------
+function buildScene() {
+  const rec = data.record, changes = data.changes;
+  const status = rec.response.status;
+  const stageMs = Object.fromEntries(rec.stages.map(s => [s.name, Math.round(s.duration_ms)]));
+  const cands = rec.candidates;
+  const cited = new Set(rec.response.citations.map(c => c.chunk_id));
+  const variant = rec.options.variant;
+  const method = variant === "A" ? "A: 벡터 단독" : variant === "C" ? "C: 벡터+BM25+재정렬" : variant;
+  const rewritten = changes.length > 0;
+  const answered = status === "answered";
+  const district = rec.request.district;
+  const total = corpus.total, inDistrict = corpus.districts[district].count;
+  const top = cands[0];
+
+  title.textContent = rewritten
+    ? (answered ? "② 표현 함정 — 사전 규칙으로 표준어로 바꾼 뒤 같은 검색을 한다"
+                : "② 표현 함정 — 검색어는 바뀌었지만 근거 부족으로 끝났다")
+    : answered ? "① 정상 질문 — 뜻이 가까운 청크를 찾아 근거로 인용한다"
+               : "③ 근거 없음 — 후보는 나오지만 답변 모델이 근거 부족으로 판정한다";
+
+  PHASES = [{ key: "q", label: "질문", color: "--q", dur: 1.6, log: `원질문 수신 · 색인 청크 ${total}개 · 실행 ${rec.run_id.slice(0, 8)}` }];
+  if (rewritten) PHASES.push({ key: "rw", label: "표현 다듬기", color: "--rw", dur: 3.2,
+    log: `rewrite ${stageMs.rewrite ?? 0}ms · 사전 규칙 ${changes.length}건 → 검색어만 바꾸고, 답변 생성에는 원질문을 그대로 쓴다` });
+  PHASES.push({ key: "region", label: "지역 필터", color: "--region", dur: 2.0,
+    log: `${district} 선택 → 검색 대상 ${inDistrict}개 · 다른 지역 ${total - inDistrict}개 제외` });
+  PHASES.push({ key: "sim", label: "유사도 검색", color: "--sim", dur: 3.6,
+    log: `retrieve ${stageMs.retrieve}ms · 코사인 유사도 상위 ${cands.length}개 (${method}) · 1위 ${top.score.toFixed(3)}` });
+  PHASES.push(answered
+    ? { key: "gen", label: "생성·인용", color: "--gen", dur: 3.6,
+        log: `generate ${stageMs.generate}ms · 근거 ${rec.model_input_chunk_ids.length}개 입력 → 인용 ${cited.size}개를 검색된 청크 ID와 대조` }
+    : { key: "judge", label: "근거 판정", color: "--judge", dur: 3.6,
+        log: `generate ${stageMs.generate}ms · ${status} · 1위 점수 ${top.score.toFixed(3)}여도 근거 부족 — 점수는 답변 가능 여부가 아니다` });
+  PHASES.push({ key: "rec", label: "기록", color: "--rec", dur: 1.8,
+    log: `trace "RAG ${variant}" · status ${status} → Langfuse로 전송 (정상 보류도 기록)` });
+  let acc = 0;
+  PHASES.forEach(p => { p.start = acc; acc += p.dur; p.end = acc; });
+  LOOP = acc;
+
+  qText.textContent = rec.request.question;
+  qMeta.textContent = `${district}`;
+
+  // 다듬기 칩: 검색어를 낱말 단위로 그리고, 규칙으로 바뀐 낱말만 강조
+  const rwG = el("g", { opacity: 0 });
+  if (rewritten) {
+    el("path", { d: "M 70 158 L 70 190 L 84 190", fill: "none", stroke: css("--rw"), "stroke-width": 1.6 }, rwG);
+    el("rect", { x: 88, y: 168, width: 832, height: 44, rx: 22, fill: "#fbf3e3", stroke: css("--rw") }, rwG);
+    el("text", { x: 108, y: 196, class: "mono", "font-size": 12, fill: css("--rw") }, rwG, "검색어");
+    const words = rec.search_query.split(" ");
+    const changed = new Set();
+    changes.forEach(c => { for (let k = c.after_start; k < c.after_end; k++) changed.add(k); });
+    let x = 168;
+    words.forEach((w, k) => {
+      const t = el("text", { x, y: 197, class: "sans", "font-size": 18, fill: css("--ink") }, rwG, w);
+      const wlen = t.getComputedTextLength();
+      if (changed.has(k)) {
+        const r = el("rect", { x: x - 4, y: 176, width: wlen + 8, height: 28, rx: 6, fill: css("--accent-soft") });
+        rwG.insertBefore(r, t);
+        t.setAttribute("fill", css("--accent"));
+        t.setAttribute("font-weight", 600);
+      }
+      x += wlen + 9;
+    });
+    changes.forEach((c, k) => {
+      el("text", { x: 108, y: 238 + k * 20, class: "mono", "font-size": 12.5, fill: css("--muted") }, rwG,
+        `${c.from || "∅"} → ${c.to || "∅"}   ${c.label}`);
+    });
+  }
+  const embLabel = el("text", { x: 40, y: 290, class: "mono", "font-size": 12.5, fill: css("--sim"), opacity: 0 }, svg,
+    `검색어 → ${corpus.embedding_model} ${corpus.dimensions}차원 벡터 → 청크 벡터(미리 색인)와 코사인 유사도`);
+
+  const scene = buildCorpusDots(district);
+
+  // 순위 행: 실제 후보 5개, 막대 길이 = 코사인 점수
+  const ROW0 = 600, ROWH = 40;
+  const rowHeader = el("text", { x: 40, y: 584, class: "mono", "font-size": 13, "font-weight": 600, fill: css("--sim"), opacity: 0 }, svg,
+    `코사인 유사도 상위 ${cands.length} (${method})`);
+  const rows = cands.map((c, k) => {
+    const g = el("g", { opacity: 0, transform: `translate(40,${ROW0 + k * ROWH})` });
+    const box = el("rect", { width: 880, height: 32, rx: 7, fill: "#fff", stroke: css("--line") }, g);
+    const dot = scene.dots[c.chunk.chunk_id];
+    el("rect", { width: 5, height: 32, rx: 2, fill: dot ? dot.color : css("--other") }, g);
+    el("text", { x: 16, y: 21, class: "mono", "font-size": 13, "font-weight": 600, fill: css("--sim") }, g, `${c.rank}`);
+    el("text", { x: 38, y: 21, class: "sans", "font-size": 14, fill: css("--ink") }, g, short(c.chunk.title, 30));
+    el("rect", { x: 560, y: 11, width: 250, height: 10, rx: 5, fill: css("--dim") }, g);
+    const bar = el("rect", { x: 560, y: 11, width: 0, height: 10, rx: 5, fill: css("--sim") }, g);
+    const sc = el("text", { x: 868, y: 21, class: "mono", "font-size": 13, "text-anchor": "end", fill: css("--ink") }, g, "");
+    const tag = el("text", { x: 548, y: 21, class: "mono", "font-size": 11.5, "text-anchor": "end", fill: css("--accent"), opacity: 0 }, g, "인용");
+    return { g, box, bar, sc, tag, c, dot, isCited: cited.has(c.chunk.chunk_id) };
+  });
+  // 상위 후보의 점: 순위 배지
+  const badges = rows.filter(r => r.dot).map(r => {
+    const g = el("g", { opacity: 0 });
+    el("circle", { cx: r.dot.cx, cy: r.dot.cy, r: 10, fill: "none", stroke: css("--sim"), "stroke-width": 2.4 }, g);
+    // 이웃한 후보끼리 배지가 겹치지 않게 홀수 순위는 오른쪽, 짝수 순위는 왼쪽 위에 둔다.
+    const side = r.c.rank % 2 ? 11 : -11;
+    const b = el("g", { transform: `translate(${r.dot.cx + side},${r.dot.cy - 11})` }, g);
+    el("circle", { r: 8.5, fill: css("--sim") }, b);
+    el("text", { y: 4, class: "mono", "font-size": 10.5, "font-weight": 600, "text-anchor": "middle", fill: "#fff" }, b, `${r.c.rank}`);
+    return { g, r };
+  });
+
+  // 결과 카드: 실제 상태와 답변 앞부분
+  const cardY = 812;
+  const card = el("g", { opacity: 0 });
+  el("rect", { x: 40, y: cardY, width: 880, height: 112, rx: 12, fill: "#fff", stroke: css(answered ? "--ink" : "--judge"), "stroke-width": 1.2 }, card);
+  el("text", { x: 60, y: cardY + 28, class: "mono", "font-size": 12.5, fill: css(answered ? "--gen" : "--judge"), "font-weight": 600 }, card, `status: ${status}`);
+  const answer = (rec.response.answer || "").replace(/\s+/g, " ");
+  const LINE = 38; // 오른쪽 아래는 기록 칩 자리로 비워 둔다.
+  [answer.slice(0, LINE), answer.length > LINE ? short(answer.slice(LINE), LINE) : ""].forEach((line, k) =>
+    el("text", { x: 60, y: cardY + 56 + k * 24, class: "sans", "font-size": 15.5, fill: css("--ink") }, card, line));
+  if (answered) {
+    const rankOf = id => (cands.find(c => c.chunk.chunk_id === id) || {}).rank;
+    const cites = rec.response.citations.map((c, k) => `[${k + 1}] ${rankOf(c.chunk_id)}위 후보 …${c.chunk_id.slice(-6)}`).join("  ");
+    el("text", { x: 900, y: cardY + 28, class: "mono", "font-size": 12, "text-anchor": "end", fill: css("--accent") }, card, `${cites} ← 검색 후보 ID와 일치`);
+  }
+  // 인용선: 인용된 행 → 카드 (행 왼쪽 여백을 따라 내려간다)
+  const citePaths = rows.filter(r => r.isCited).map((r, k) => {
+    const y = ROW0 + rows.indexOf(r) * ROWH + 16;
+    const x = 30 - k * 6;
+    const p = el("path", { d: `M 40 ${y} L ${x} ${y} L ${x} ${cardY + 30} L 40 ${cardY + 30}`, fill: "none", stroke: css("--accent"), "stroke-width": 2, opacity: 0 });
+    const len = p.getTotalLength();
+    p.setAttribute("stroke-dasharray", len);
+    return { p, len };
+  });
+  // 기록 칩: Langfuse로 넘겨질 요소
+  const recChip = el("g", { opacity: 0 });
+  el("rect", { x: 0, y: 0, width: 250, height: 36, rx: 18, fill: css("--accent") }, recChip);
+  el("text", { x: 125, y: 23, class: "sans", "font-size": 14, "font-weight": 600, "text-anchor": "middle", fill: "#fff" }, recChip, `trace 기록 · ${status}`);
+  const chipPos = { x: 640, y: cardY + 64 };
+
+  // 진행 막대
+  barG.innerHTML = "";
+  const segs = PHASES.map(p => {
+    const x = BAR.x + BAR.w * p.start / LOOP, w = BAR.w * p.dur / LOOP;
+    const fill = el("rect", { x, y: BAR.y, width: 0, height: 8, fill: css(p.color) }, barG);
+    el("text", { x: x + 2, y: BAR.y + 22, class: "mono", "font-size": 10.5, fill: css("--muted") }, barG, p.label);
+    return { p, w, fill };
+  });
+
+  built = { rec, rows, badges, card, citePaths, recChip, chipPos, scene, rwG, embLabel, rowHeader, segs, answered, total, inDistrict, cited };
+}
+
+// ---- render(t): 모든 속성은 t의 함수 --------------------------------------------------
+function render(t) {
+  const b = built;
+  const R = Object.fromEntries(PHASES.map(p => [p.key, p]));
+  const ph = PHASES.find(p => t >= p.start && t < p.end) || PHASES[PHASES.length - 1];
+  eyebrow.textContent = `STEP ${PHASES.indexOf(ph) + 1}/${PHASES.length} · ${ph.label}`;
+  eyebrow.setAttribute("fill", css(ph.color));
+  logText.textContent = ph.log;
+
+  if (R.rw) b.rwG.setAttribute("opacity", prog(t, R.rw.start + .2, R.rw.start + 1.2));
+  const pRegion = prog(t, R.region.start + .1, R.region.start + 1.2);
+  const pEmb = prog(t, R.sim.start, R.sim.start + .6);
+  const pScan = clamp((t - R.sim.start - .5) / 1.2);
+  const pRank = k => prog(t, R.sim.start + 1.6 + k * .32, R.sim.start + 2.1 + k * .32);
+  const fin = R.gen || R.judge;
+  const pFin = prog(t, fin.start, fin.start + .8);
+  const pRec = prog(t, R.rec.start, R.rec.end - .2);
+
+  // 지역 필터: 다른 지역 청크를 흐리게, 선택한 구를 점선으로 감싼다
+  b.scene.others.forEach(o => o.setAttribute("opacity", lerp(1, .18, pRegion)));
+  b.scene.lblOut.setAttribute("opacity", lerp(1, .4, pRegion));
+  b.scene.scope.setAttribute("opacity", pRegion * (1 - prog(t, R.sim.start + 1.5, R.sim.start + 2)));
+  // 유사도: 검사 줄기가 왼쪽→오른쪽으로 훑고, 후보만 남긴다
+  const topIds = new Set(b.rows.map(r => r.c.chunk.chunk_id));
+  for (const id in b.scene.dots) {
+    const d = b.scene.dots[id];
+    const col = d.i % 24;
+    const sweep = clamp(1 - Math.abs(pScan * 26 - col) / 2.2);
+    let op = 1;
+    if (!topIds.has(id)) op = lerp(1, .28, prog(t, R.sim.start + 1.6, R.sim.start + 2.4));
+    d.c.setAttribute("opacity", op);
+    d.c.setAttribute("r", 5.6 + 1.8 * sweep * (pScan < 1 ? 1 : 0));
+  }
+  b.embLabel.setAttribute("opacity", pEmb);
+  b.rowHeader.setAttribute("opacity", pRank(0));
+  b.badges.forEach((bd, k) => bd.g.setAttribute("opacity", pRank(k) * (b.answered || true ? 1 : 1)));
+  b.rows.forEach((r, k) => {
+    const p = pRank(k);
+    let op = p;
+    if (!b.answered) op *= lerp(1, .42, pFin);
+    else if (!r.isCited) op *= lerp(1, .55, pFin);
+    r.g.setAttribute("opacity", op);
+    r.bar.setAttribute("width", 250 * clamp(r.c.score / 0.5) * p);
+    r.sc.textContent = (r.c.score * p).toFixed(3);
+    r.tag.setAttribute("opacity", r.isCited ? pFin : 0);
+    r.box.setAttribute("stroke", r.isCited && pFin > .5 ? css("--accent") : css("--line"));
+  });
+  b.card.setAttribute("opacity", pFin);
+  b.citePaths.forEach((c, k) => {
+    const p = prog(t, fin.start + .7 + k * .3, fin.start + 1.8 + k * .3);
+    c.p.setAttribute("opacity", p > 0 ? 1 : 0);
+    c.p.setAttribute("stroke-dashoffset", c.len * (1 - p));
+  });
+  // 기록 칩: 카드에서 나와 오른쪽 경계로 이동
+  b.recChip.setAttribute("opacity", prog(t, R.rec.start, R.rec.start + .3));
+  b.recChip.setAttribute("transform", `translate(${lerp(b.chipPos.x, b.chipPos.x + 30, pRec)},${b.chipPos.y})`);
+
+  // 카운터: 전체 → 지역 → 후보 → 인용
+  let n = b.total;
+  if (t >= R.region.start + .6) n = b.inDistrict;
+  if (t >= R.sim.start + 1.6) n = b.rows.length;
+  if (t >= fin.start + .7) n = b.cited.size;
+  counter.textContent = n;
+  counterLabel.textContent = t >= fin.start + .7 ? (b.answered ? "인용한 근거 수" : "인용한 근거 수 (보류)") : "후보 청크 수";
+
+  b.segs.forEach(s => s.fill.setAttribute("width", s.w * clamp((t - s.p.start) / s.p.dur)));
+}
+
+// ---- 진행: 대기 → 재생 → 끝나면 부모(Streamlit 오버레이)에 알림 ---------------------------
+function chipRect() {
+  const box = built.recChip.getBoundingClientRect();
+  return { x: box.x, y: box.y, w: box.width, h: box.height };
+}
+function frame(now) {
+  if (mode === "wait") {
+    const k = (Math.sin(now / 300) + 1) / 2;
+    waitDots.forEach(d => d.setAttribute("opacity", .35 + .45 * k));
+  } else if (mode === "play") {
+    const t = Math.min(LOOP, (now - t0) / 1000);
+    render(t);
+    if (t >= LOOP && !done) {
+      done = true;
+      parent.postMessage({ type: "sceneDone", status: built.rec.response.status, chip: chipRect(), runId: built.rec.run_id }, "*");
+    }
+  }
+  requestAnimationFrame(frame);
+}
+async function getJSON(url) { const r = await fetch(url, { cache: "no-store" }); return r.json(); }
+async function start() {
+  corpus = await getJSON(`${API}/corpus`);
+  await document.fonts.ready;
+  const district = params.get("district") || "서대문구";
+  qText.textContent = params.get("question") || "";
+  qMeta.textContent = district;
+  if (params.get("id")) {
+    data = await getJSON(`${API}/run?id=${encodeURIComponent(params.get("id"))}&dir=${params.get("dir") || "live"}`);
+  } else {
+    // 실행 중: 해당 질문의 실행 기록이 저장될 때까지 기다린다.
+    title.textContent = "질문 처리 중 — 실행 기록을 기다리는 중";
+    eyebrow.textContent = "STEP 0 · Streamlit run()";
+    counter.textContent = corpus.total;
+    logText.textContent = "pipeline.run() 실행 중 · 끝나면 results/local/catalog-chat/runs 의 기록으로 재생";
+    const preview = buildCorpusDots(district);
+    waitDots = Object.values(preview.dots).map(d => d.c);
+    const q = `${API}/run?after=${params.get("after") || 0}&question=${encodeURIComponent(params.get("question") || "")}`;
+    for (;;) {
+      data = await getJSON(q);
+      if (!data.pending) break;
+      await new Promise(r => setTimeout(r, 500));
+    }
+    preview.g.remove();
+    waitDots = [];
+  }
+  buildScene();
+  window.__scene = { duration: LOOP, phases: PHASES.map(p => ({ key: p.key, start: p.start, end: p.end })) };
+  window.__seek = s => { mode = "seek"; render(s); };
+  if (params.get("autoplay") !== "0") { mode = "play"; t0 = performance.now(); }
+  else { mode = "seek"; render(0); }
+}
+mode = "wait";
+requestAnimationFrame(frame);
+start();
+</script>
+</body>
+</html>
