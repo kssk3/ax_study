@@ -625,13 +625,13 @@ function template(d: Document): DocumentFragment {
   const t = d.createElement("template");
   t.innerHTML = `<div id="mode-notice"></div>
   <header class="top">
-    <h1>음성 비즈니스 메일</h1>
-    <p class="muted">음성 메모나 텍스트를 올리면 수신자·용건·기한을 뽑아 메일을 쓰고 검수합니다. 잡음 등으로 내용이 불명확하면 먼저 다시 묻습니다. 발송은 모의 발송입니다.</p>
+    <h1>음성 메일</h1>
+    <p class="lead">음성이나 메모를 남기면 받는 사람, 용건, 마감일을 찾아 업무 메일을 써 드려요. 내용이 부족하면 보내기 전에 먼저 물어볼게요. 지금은 모의 발송이라 실제 메일은 나가지 않아요.</p>
   </header>
   <section class="panel">
-    <h2>1. 음성 또는 텍스트 입력</h2>
+    <h2>새 메일 쓰기</h2>
     <form id="upload-form">
-      <label>thread_id <input id="thread-id" name="thread_id" required maxlength="128" autocomplete="off"></label>
+      <label class="thread-field">요청 ID (thread_id) <input id="thread-id" name="thread_id" required maxlength="128" autocomplete="off"></label>
       <fieldset id="input-mode" class="input-mode">
         <legend>입력 방식</legend>
         <label class="choice"><input type="radio" name="input-mode" value="record" checked> 음성 녹음</label>
@@ -667,7 +667,7 @@ function template(d: Document): DocumentFragment {
     <div id="result"></div>
   </section>
   <section class="panel">
-    <h2>2. thread_id 이력 조회</h2>
+    <h2>처리 이력 보기</h2>
     <form id="history-form">
       <label>thread_id <input id="history-thread-id" required maxlength="128" autocomplete="off"></label>
       <button type="submit">조회</button>
