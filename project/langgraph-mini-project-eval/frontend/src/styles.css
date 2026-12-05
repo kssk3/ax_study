@@ -1,0 +1,89 @@
+:root { font-family: system-ui, "Apple SD Gothic Neo", sans-serif; color: #1d2329; background: #f4f5f2; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+h3 { font-size: 0.95rem; margin: 16px 0 8px; }
+.muted { color: #66707a; }
+.panel { background: #fff; border: 1px solid #dde1dc; border-radius: 10px; padding: 20px; margin-top: 20px; }
+form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+label { display: grid; gap: 4px; font-size: 0.85rem; color: #45505a; }
+input { font: inherit; padding: 7px 9px; border: 1px solid #c5ccc4; border-radius: 6px; }
+#upload-form label { min-width: 0; max-width: 100%; }
+#upload-form input[type="file"] { box-sizing: border-box; width: 100%; max-width: 100%; }
+button { font: inherit; padding: 8px 16px; border: 0; border-radius: 6px; background: #24543f; color: #fff; cursor: pointer; }
+button:disabled { background: #8aa397; cursor: progress; }
+.status { min-height: 1.4em; margin: 14px 0 0; font-size: 0.9rem; }
+.status-loading { color: #24543f; }
+.status-error { color: #a3261b; font-weight: 600; }
+.card { border-radius: 8px; padding: 16px; margin-top: 14px; border-left: 5px solid; background: #fafbf9; }
+.card-sent { border-color: #2f7d55; }
+.card-review { border-color: #c47f11; background: #fffaf0; }
+.card header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+.badge { font-weight: 700; font-size: 0.85rem; flex: none; white-space: nowrap; }
+.card-sent .badge { color: #2f7d55; }
+.card-review .badge { color: #9a5f00; }
+/* An unbroken 128-char thread_id wraps inside the card instead of overflowing it. */
+.thread { font-size: 0.8rem; color: #66707a; min-width: 0; overflow-wrap: anywhere; }
+#history h3 { overflow-wrap: anywhere; }
+.reason { font-weight: 600; color: #9a5f00; }
+.demo-banner { margin: 16px 0 0; padding: 10px 14px; border-radius: 8px; background: #eef2fb; border: 1px solid #b9c6e6; color: #26375e; font-size: 0.9rem; }
+.mode-unknown { margin: 16px 0 0; padding: 10px 14px; border-radius: 8px; background: #fff4dc; border: 1px solid #e3c27a; color: #6b4300; font-size: 0.9rem; }
+.limit-note { font-weight: 600; color: #9a5f00; background: #fff4dc; border-radius: 6px; padding: 6px 10px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 0.9rem; }
+dt { color: #66707a; }
+dd { margin: 0; }
+.body { white-space: pre-wrap; font: inherit; background: #fff; border: 1px solid #e2e5e0; border-radius: 6px; padding: 12px; }
+.feedback { font-size: 0.85rem; color: #45505a; }
+.steps { padding-left: 22px; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+
+/* Text input and reprompt */
+.input-mode { display: flex; gap: 14px; border: 0; padding: 0; margin: 0; font-size: 0.85rem; color: #45505a; }
+.input-mode legend { padding: 0; margin-bottom: 4px; }
+.input-mode .choice { display: flex; gap: 6px; align-items: center; color: #1d2329; }
+.memo-field, .clarify-form label { flex: 1 1 100%; }
+textarea { font: inherit; padding: 7px 9px; border: 1px solid #c5ccc4; border-radius: 6px; box-sizing: border-box; width: 100%; resize: vertical; }
+.card-input { border-color: #3b6bb5; background: #f4f7fd; }
+.card-input .badge { color: #2d5596; }
+.reprompt-question { font-weight: 600; color: #1d3c6e; background: #e6edf9; border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.transcript { font-size: 0.85rem; color: #45505a; overflow-wrap: anywhere; }
+.clarify-form { margin-top: 10px; }
+
+/* Live recording, item form and memo guides */
+.input-mode { flex-wrap: wrap; }
+.record-field, .form-field, .memo-field { flex: 1 1 100%; display: grid; gap: 10px; }
+.recorder { display: flex; align-items: center; gap: 14px; }
+.record-button { background: #b3261e; border-radius: 999px; padding: 10px 20px; font-weight: 700; }
+.record-field[data-state="recording"] .record-button { background: #1d2329; animation: rec-pulse 1.2s ease-in-out infinite; }
+.record-time { font-family: ui-monospace, monospace; font-size: 1.1rem; min-width: 3.5em; }
+.record-field[data-state="recording"] .record-time { color: #b3261e; }
+@keyframes rec-pulse { 50% { box-shadow: 0 0 0 6px rgba(179, 38, 30, 0.25); } }
+@media (prefers-reduced-motion: reduce) { .record-field[data-state="recording"] .record-button { animation: none; } }
+#record-preview { width: 100%; max-width: 420px; }
+.memo-guide { background: #f6f8f5; border: 1px solid #e2e5e0; border-radius: 8px; padding: 10px 14px; font-size: 0.85rem; }
+.memo-guide .guide-title { margin: 0 0 4px; font-weight: 700; color: #1d2329; }
+.memo-guide ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.memo-guide strong { color: #24543f; }
+.example { margin: 0; font-size: 0.85rem; }
+.form-field { grid-template-columns: 1fr 1fr; }
+.form-field .memo-guide, .form-field .wide { grid-column: 1 / -1; }
+@media (max-width: 560px) { .form-field { grid-template-columns: 1fr; } }
+.form-field input { width: 100%; box-sizing: border-box; }
+.req { color: #a3261b; font-size: 0.75rem; font-weight: 700; }
+.opt { color: #66707a; font-size: 0.75rem; }
+.field-error { color: #a3261b; font-size: 0.8rem; min-height: 0; }
+.field-error:empty { display: none; }
+[aria-invalid="true"] { border-color: #a3261b; }
+
+/* Reprompt guidance: what was understood, what is missing, what to type */
+.reprompt-help { background: #fff; border: 1px solid #c9d6ef; border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 0.88rem; }
+.reprompt-help .help-title { margin: 6px 0 4px; font-weight: 700; color: #1d3c6e; }
+.understood { margin: 0 0 4px; }
+.understood dd.missing { color: #a3261b; font-weight: 600; }
+.help-items { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.help-items strong { color: #1d3c6e; }
+.help-items .how-to { display: block; color: #45505a; }
+.suggestion { margin: 8px 0 0; padding: 8px 10px; background: #eef5ee; border-radius: 6px; overflow-wrap: anywhere; }
+.placeholder-note { margin: 4px 0 0; font-size: 0.8rem; }
+button.secondary { background: #fff; color: #24543f; border: 1px solid #24543f; }
